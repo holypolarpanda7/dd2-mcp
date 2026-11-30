@@ -50,3 +50,4 @@ show. Delete the frames afterwards: they show the whole desktop.
 `HitController.setHpValue(0, false)` and `setHp(0, true, 0)` do not kill (IsDie stays false). A FROZEN character
 (`set_UpdateSelf(false)`) keeps its HP whatever you set. For a death test: unfreeze it, `setHpValue(5, false)`, then land one real
 hit. Unfrozen goblins wander off and climb rocks between steps: stage again right before shooting, or use an ogre (ch250).
+- `control.key(scan, hold_ms)` takes MILLISECONDS: `key(45, 0.3)` is a 0.3 ms tap the game never sees (2026-11-30: a sheathe that "did nothing"). Use `down`/`up` with a sleep for holds.
