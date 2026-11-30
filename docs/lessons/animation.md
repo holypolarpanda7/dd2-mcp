@@ -25,6 +25,11 @@ same for chairs (`Human.addMotionBankOnSitChair`). Holder: `sdk.create_resource(
 `:create_holder("via.motion.MotionListResourceHolder")`; keep resource, holder and bank alive forever (memory-safety.md).
 - Your motion numbers replace the game's for that BankID + bank type; everything else falls back.
 - It applies from the next motion START (a playing motion keeps its list).
+- **Your dynamic bank must be AS SPECIFIC as the entry it replaces** (2026-11-30): the "most specific wins" rule also runs between
+  your dynamic bank and the game's. Most attack banks (110-190) are type 0 / mask 0xF: they match whenever the target's low nibble is 0,
+  i.e. any SHEATHED weapon. A replacement with mask 0 then loses silently (the node plays the game's motion; check the playing node's
+  `get_MotionName`). With mask 0 it only wins where the game's entry does not match (drawn weapon, low nibble != 0). Copy the game
+  entry's type/mask (`dd2_anim bank humancommon.motbank`) and give a higher priority.
 - One dynamic bank per (BankID, type, mask): a drawn stance, a sheathed stance and an attack bank are three banks.
 - Ship your motlist as a NEW file in your pak (`natives/stm/animation/<mod>/x.motlist.1057`): new files are not checksum-checked.
 
